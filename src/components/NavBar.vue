@@ -12,6 +12,19 @@
   const atTop = ref(true)
 
   const isHomePage = computed(() => route.path === '/')
+  // Home page announcement banner. Set `announcement` to an object to show it,
+  // or leave it as null to hide the banner. Example:
+  //   { title: 'Holiday Hours', text: 'Closed Dec 25', linkTo: '/menu', linkText: 'See details', linkLabel: 'See holiday hours' }
+  interface Announcement {
+    title: string
+    text: string
+    linkTo?: string
+    linkText?: string
+    linkLabel?: string
+  }
+  const announcement: Announcement | null = null as Announcement | null
+  const showBanner = computed(() => isHomePage.value && announcement !== null)
+
   const isTransparent = computed(() => isHomePage.value && atTop.value)
 
   const handleScroll = (): void => {
@@ -105,22 +118,23 @@
 
     <!-- Home promo: fixed strip below 1000px (hamburger z-index 3) -->
     <div
-        v-if="isHomePage"
+        v-if="showBanner && announcement"
         class="banner home-banner-mobile"
         :class="{ 'banner--transparent': isTransparent }"
     >
         <div class="banner-inner">
             <p class="banner-text">
-                <span class="banner-brand">Dazzle Dry</span>
+                <span class="banner-brand">{{ announcement.title }}</span>
                 <span class="banner-sep" aria-hidden="true">·</span>
-                <span class="banner-tagline"><em>Dries in <strong>5 min</strong>, lasts up to <strong>10 days</strong></em></span>
+                <span class="banner-tagline"><em>{{ announcement.text }}</em></span>
             </p>
             <router-link
-                to="/menu#dazzle-dry"
+                v-if="announcement.linkTo"
+                :to="announcement.linkTo"
                 class="banner-cta"
-                aria-label="See Dazzle Dry details on the menu"
+                :aria-label="announcement.linkLabel"
             >
-                See details
+                {{ announcement.linkText }}
             </router-link>
         </div>
     </div>
@@ -147,22 +161,23 @@
             </nav>
         </div>
         <div
-            v-if="isHomePage"
+            v-if="showBanner && announcement"
             class="banner"
             :class="{ 'banner--transparent': isTransparent }"
         >
             <div class="banner-inner">
                 <p class="banner-text">
-                    <span class="banner-brand">Dazzle Dry</span>
+                    <span class="banner-brand">{{ announcement.title }}</span>
                     <span class="banner-sep" aria-hidden="true">·</span>
-                    <span class="banner-tagline"><em>Dries in <strong>5 min</strong>, lasts up to <strong>10 days</strong></em></span>
+                    <span class="banner-tagline"><em>{{ announcement.text }}</em></span>
                 </p>
                 <router-link
-                    to="/menu#dazzle-dry"
+                    v-if="announcement.linkTo"
+                    :to="announcement.linkTo"
                     class="banner-cta"
-                    aria-label="See Dazzle Dry details on the menu"
+                    :aria-label="announcement.linkLabel"
                 >
-                    See details
+                    {{ announcement.linkText }}
                 </router-link>
             </div>
         </div>
