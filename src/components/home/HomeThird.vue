@@ -43,7 +43,7 @@ const { isVisible } = useScrollReveal(cardRef, { rootMargin: '0px 0px -80px 0px'
   padding: 2.5rem 3rem;
   border-radius: 8px;
   box-shadow: 0 4px 20px rgba(61, 50, 48, 0.06);
-  max-width: 23rem;
+  max-width: 30rem;
   width: 100%;
   opacity: 0;
   transform: translateY(36px) scale(0.97);
@@ -75,7 +75,7 @@ const { isVisible } = useScrollReveal(cardRef, { rootMargin: '0px 0px -80px 0px'
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 1.5rem;
+  gap: clamp(0.5rem, 3vw, 1.5rem);
   padding: 0.6rem 0;
   border-bottom: 1px solid var(--salon-blush, #E8DDDA);
 }
@@ -85,21 +85,27 @@ const { isVisible } = useScrollReveal(cardRef, { rootMargin: '0px 0px -80px 0px'
 }
 
 .hours-row dt {
-  font-size: 0.95rem;
+  font-size: clamp(0.75rem, 3.6vw, 0.95rem);
   font-weight: 500;
+  white-space: nowrap;
   color: var(--text-on-light, #3D3230);
   margin: 0;
 }
 
 .hours-row dd {
-  font-size: 0.95rem;
+  font-size: clamp(0.75rem, 3.6vw, 0.95rem);
+  white-space: nowrap;
   color: var(--text-on-light, #5C504E);
   margin: 0;
   opacity: 0.9;
 }
 @media (max-width: 600px) {
   .hours-card {
-    padding: 2rem 1.5rem;
+    padding: 2rem 1.25rem;
+  }
+  .hours-section {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 }
 </style>
