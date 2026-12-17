@@ -37,7 +37,7 @@ const { isVisible } = useScrollReveal(sectionRef, { rootMargin: '0px 0px -60px 0
           </span>
           <div class="contact-text">
             <span class="contact-label">Email</span>
-            <a href="mailto:yougnnails72@yahoo.com" class="contact-value contact-link">youngnails72@yahoo.com</a>
+            <a href="mailto:youngnails72@yahoo.com" class="contact-value contact-link">youngnails72@yahoo.com</a>
           </div>
         </div>
         -->
