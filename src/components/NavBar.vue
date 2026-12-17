@@ -23,8 +23,8 @@
     linkLabel?: string
   }
   const announcement: Announcement | null = {
-    title: '❄️ Happy Holidays ✨',
-    text: 'Nail By Young will be closed on 12/25 and 1/1. 🎄 Wishing you a sparkling season! 💅',
+    title: '❄️ Happy Holidays ❄️',
+    text: 'Nail By Young will be closed on 12/25 and 1/1. Wishing you a sparkling season!',
   } as Announcement | null
   const showBanner = computed(() => isHomePage.value && announcement !== null)
 
