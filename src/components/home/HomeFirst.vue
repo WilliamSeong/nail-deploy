@@ -43,7 +43,7 @@ onUnmounted(() => {
       <h1 id="hero-title" class="hero-title">Nail by Young</h1>
       <p class="hero-tagline">Nail care & beauty in the heart of New York</p>
       <div class="hero-actions">
-        <a href="/menu" class="btn btn-primary">View Menu</a>
+        <RouterLink to="/menu" class="btn btn-primary">View Menu</RouterLink>
         <button type="button" class="btn btn-secondary" @click="$emit('scroll', 'hours')">
           Hours
         </button>
