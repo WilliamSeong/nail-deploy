@@ -30,6 +30,7 @@ const { isVisible } = useScrollReveal(sectionRef, { rootMargin: '0px 0px -60px 0
             <a href="tel:+12128732473" class="contact-value contact-link">(212) 873-2473</a>
           </div>
         </div>
+        <!-- Email card disabled: email isn't checked often; appointments by phone only.
         <div class="contact-item">
           <span class="contact-icon-wrap" aria-hidden="true">
             <img class="contact-icon" src="../../assets/email.png" alt="" />
@@ -39,7 +40,9 @@ const { isVisible } = useScrollReveal(sectionRef, { rootMargin: '0px 0px -60px 0
             <a href="mailto:yougnnails72@yahoo.com" class="contact-value contact-link">youngnails72@yahoo.com</a>
           </div>
         </div>
+        -->
       </div>
+      <p class="contact-note">Appointments are made by phone only. Please call us at (212) 873-2473.</p>
     </div>
   </section>
 </template>
@@ -91,6 +94,13 @@ const { isVisible } = useScrollReveal(sectionRef, { rootMargin: '0px 0px -60px 0
   gap: 2rem;
   justify-items: center;
   text-align: center;
+}
+
+.contact-note {
+  margin: 2rem auto 0;
+  font-size: 0.95rem;
+  color: var(--text-light, #5C504E);
+  line-height: 1.5;
 }
 
 .contact-item {
