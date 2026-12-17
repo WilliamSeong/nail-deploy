@@ -24,7 +24,12 @@ export function useScrollReveal(
 
   const setupObserver = () => {
     const el = target.value
-    if (!el || typeof IntersectionObserver === 'undefined') return
+    if (!el) return
+    if (typeof IntersectionObserver === 'undefined') {
+      // Fallback: no observer support, show content immediately
+      isVisible.value = true
+      return
+    }
 
     observer = new IntersectionObserver(
       (entries) => {
